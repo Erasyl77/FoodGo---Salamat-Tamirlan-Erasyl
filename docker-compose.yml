@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: foodgo}
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U app"], interval: 3s, retries: 20}
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://app:app@db/foodgo
+      SECRET_KEY: change-me
+      ADMIN_PHONE: "+77000000000"
+    depends_on: {db: {condition: service_healthy}}
+    ports: ["8000:8000"]
+  web:
+    build: ./web
+    ports: ["3000:3000"]
+    depends_on: [backend]
+volumes: {pgdata: {}}

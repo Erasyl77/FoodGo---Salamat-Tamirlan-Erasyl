@@ -1,0 +1,9 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@layer components{
+ .btn{@apply rounded-xl bg-yellow-400 px-4 py-2 font-medium text-black active:scale-95 transition disabled:opacity-50}
+ .btn2{@apply rounded-xl bg-neutral-200 px-4 py-2 font-medium text-black active:scale-95 transition}
+ .card{@apply rounded-2xl bg-white p-4 shadow-sm space-y-2}
+ .inp{@apply w-full rounded-xl border border-neutral-300 px-3 py-2}
+}
+body{@apply bg-neutral-100 text-neutral-900}
+.leaflet-container{z-index:0}
