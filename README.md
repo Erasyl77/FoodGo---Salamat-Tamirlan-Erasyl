@@ -49,8 +49,8 @@ flowchart LR
 ```bash
 docker compose up --build
 ```
-- Веб: http://localhost:3000
-- Документация API: http://localhost:8000/docs
+- Веб: https://ktastudy.kz
+- Документация API: https://ktastudy.kz/docs
 
 ## Безопасность
 Пароли Argon2, JWT, только HTTPS, закрытое хранение фото с временными ссылками.
